@@ -325,7 +325,26 @@ main { min-height: 70vh; }
       </nav>
       <a class="header-cta nav-link" href="/contact">تحدث مع مستشار <span>↗</span></a>
     </header>
-    <main id="main" tabindex="-1"></main>
+    <main id="main" tabindex="-1">
+      <!-- Pre-rendered home content keeps direct file previews useful even when scripts are blocked. -->
+      <section class="hero">
+        <div class="hero-art" aria-hidden="true"></div>
+        <div class="hero-content">
+          <span class="hero-kicker">عقار أوضح. قرار أهدأ.</span>
+          <h1>مساحتك القادمة<br />تبدأ من هنا.</h1>
+          <p class="hero-intro">نبحث معك عن عقار يوازن بين طموحك، ميزانيتك، وطريقة الحياة التي تريدها فعلاً.</p>
+          <div class="search-panel">
+            <div class="search-field"><label>المدينة</label><strong>كل المدن</strong></div>
+            <div class="search-field"><label>نوع العقار</label><strong>كل الأنواع</strong></div>
+            <div class="search-field"><label>الميزانية</label><strong>أي ميزانية</strong></div>
+            <a class="search-submit" href="#/properties" style="display:grid;place-items:center">استكشف العقارات</a>
+          </div>
+        </div>
+      </section>
+      <section class="section"><div class="container">
+        <div class="stats"><div class="stat"><strong>+480</strong><span>عقاراً مختاراً</span></div><div class="stat"><strong>92%</strong><span>عملاء يوصون بنا</span></div><div class="stat"><strong>14</strong><span>عاماً من الخبرة</span></div><div class="stat"><strong>24h</strong><span>متوسط وقت الرد</span></div></div>
+      </div></section>
+    </main>
     <footer class="site-footer">
       <div class="footer-main">
         <div>

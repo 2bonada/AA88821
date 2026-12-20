@@ -30,6 +30,7 @@ test('index uses relative assets for direct file opening', async () => {
   assert.match(html, /href="\.\/pages\.css"/);
   assert.match(html, /src="\.\/app\.js"/);
   assert.doesNotMatch(html, /type="module"/);
+  assert.match(html, /<main id="main"[\s\S]*مساحتك القادمة/);
 });
 
 test('self-contained preview includes its styles and application code', async () => {
@@ -38,4 +39,5 @@ test('self-contained preview includes its styles and application code', async ()
   assert.match(preview, /<script>[\s\S]*function render\(\)/);
   assert.doesNotMatch(preview, /href="\.\/styles\.css"/);
   assert.doesNotMatch(preview, /src="\.\/app\.js"/);
+  assert.match(preview, /<main id="main"[\s\S]*مساحتك القادمة/);
 });
