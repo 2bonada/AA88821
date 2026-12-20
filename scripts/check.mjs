@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises';
 
-const files = ['public/index.html', 'public/styles.css', 'public/pages.css', 'public/app.js'];
+const files = ['public/index.html', 'public/preview.html', 'public/styles.css', 'public/pages.css', 'public/app.js'];
 for (const file of files) {
   const contents = await readFile(new URL(`../${file}`, import.meta.url), 'utf8');
   if (!contents.trim()) throw new Error(`${file} is empty`);

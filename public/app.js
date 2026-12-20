@@ -188,6 +188,19 @@ function getPage(pathname) {
 const main = document.querySelector('#main');
 const header = document.querySelector('#site-header');
 const toast = document.querySelector('.toast');
+const fileMode = window.location.protocol === 'file:';
+
+function currentRoute() {
+  if (fileMode) {
+    const hash = window.location.hash.slice(1) || '/';
+    const [pathname, query = ''] = hash.split('?');
+    return { pathname: pathname || '/', search: query ? `?${query}` : '' };
+  }
+  return {
+    pathname: window.location.pathname.replace(/\/$/, '') || '/',
+    search: window.location.search
+  };
+}
 
 function showToast(message) {
   toast.textContent = message;
@@ -196,13 +209,20 @@ function showToast(message) {
 }
 
 function navigate(url, replace = false) {
-  const parsed = new URL(url, window.location.origin);
+  const parsed = new URL(url, fileMode ? 'http://local' : window.location.origin);
+  if (fileMode) {
+    const target = parsed.pathname + parsed.search;
+    if (replace) window.location.replace(`#${target}`);
+    else if (window.location.hash === `#${target}`) render();
+    else window.location.hash = target;
+    return;
+  }
   history[replace ? 'replaceState' : 'pushState']({}, '', parsed.pathname + parsed.search);
   render();
 }
 
 function render() {
-  const path = window.location.pathname.replace(/\/$/, '') || '/';
+  const { pathname: path } = currentRoute();
   main.innerHTML = getPage(path);
   document.body.classList.remove('menu-open');
   document.querySelector('.menu-toggle').setAttribute('aria-expanded', 'false');
@@ -235,7 +255,7 @@ function wirePage() {
 
   const filters = ['filter-query', 'filter-city', 'filter-type', 'filter-budget'].map((id) => document.querySelector('#' + id)).filter(Boolean);
   if (filters.length) {
-    const params = new URLSearchParams(window.location.search);
+    const params = new URLSearchParams(currentRoute().search);
     document.querySelector('#filter-city').value = params.get('city') || '';
     document.querySelector('#filter-type').value = params.get('type') || '';
     document.querySelector('#filter-budget').value = params.get('budget') || '';
@@ -271,5 +291,6 @@ document.querySelector('.menu-toggle').addEventListener('click', (event) => {
   event.currentTarget.setAttribute('aria-expanded', String(open));
 });
 window.addEventListener('popstate', render);
+window.addEventListener('hashchange', render);
 window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 28));
 render();

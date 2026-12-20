@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { startServer } from '../server.mjs';
 
 test('serves the app, client routes, assets and health endpoint', async (t) => {
@@ -21,4 +22,20 @@ test('serves the app, client routes, assets and health endpoint', async (t) => {
   const css = await fetch(`${base}/styles.css`);
   assert.equal(css.status, 200);
   assert.match(css.headers.get('content-type'), /text\/css/);
+});
+
+test('index uses relative assets for direct file opening', async () => {
+  const html = await readFile(new URL('../public/index.html', import.meta.url), 'utf8');
+  assert.match(html, /href="\.\/styles\.css"/);
+  assert.match(html, /href="\.\/pages\.css"/);
+  assert.match(html, /src="\.\/app\.js"/);
+  assert.doesNotMatch(html, /type="module"/);
+});
+
+test('self-contained preview includes its styles and application code', async () => {
+  const preview = await readFile(new URL('../public/preview.html', import.meta.url), 'utf8');
+  assert.match(preview, /<style>[\s\S]*--forest: #071f1a/);
+  assert.match(preview, /<script>[\s\S]*function render\(\)/);
+  assert.doesNotMatch(preview, /href="\.\/styles\.css"/);
+  assert.doesNotMatch(preview, /src="\.\/app\.js"/);
 });

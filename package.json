@@ -5,6 +5,7 @@
   "type": "module",
   "description": "Arabic-first real-estate experience for AA88821",
   "scripts": {
+    "build": "node scripts/build-preview.mjs",
     "dev": "node --watch server.mjs",
     "start": "node server.mjs",
     "test": "node --test",
