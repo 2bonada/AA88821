@@ -11,11 +11,15 @@ const requiredRoutes = [
   ['/', "'/': homePage"],
   ['/properties', "'/properties': propertiesPage"],
   ['/services', "'/services': servicesPage"],
+  ['/projects', "'/projects': projectsPage"],
   ['/journey', "'/journey': journeyPage"],
   ['/about', "'/about': aboutPage"],
   ['/blog', "'/blog': blogPage"],
-  ['/blog/market-guide', "slug: 'market-guide'"],
-  ['/contact', "'/contact': contactPage"]
+  ['/blog/jeddah-property-value', "slug: 'jeddah-property-value'"],
+  ['/faq', "'/faq': faqPage"],
+  ['/contact', "'/contact': contactPage"],
+  ['/privacy', "'/privacy': () => legalPage('privacy')"],
+  ['/terms', "'/terms': () => legalPage('terms')"]
 ];
 for (const [route, needle] of requiredRoutes) {
   if (!app.includes(needle)) throw new Error(`Missing route: ${route}`);
